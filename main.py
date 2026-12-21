@@ -1,0 +1,29 @@
+"""Write the make.fun cat excuse entry to entry.txt."""
+
+import os
+from pathlib import Path
+
+ENTRY = (
+    "That cup was in my spot. I have a spot. It is wherever I am standing, and "
+    "you keep filling it with your fragile little things. I moved it to the "
+    "floor, where I keep my toys, and I accept your apology."
+)
+LIMIT = 280
+
+
+def main() -> None:
+    assert len(ENTRY) <= LIMIT, f"entry is {len(ENTRY)} characters, limit is {LIMIT}"
+    assert "\n" not in ENTRY, "entry must be one line"
+
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_file = out_dir / "entry.txt"
+    out_file.write_text(ENTRY, encoding="utf-8")
+
+    print(ENTRY)
+    print(f"Characters: {len(ENTRY)}/{LIMIT}")
+    print(f"Wrote: {out_file}")
+
+
+if __name__ == "__main__":
+    main()
